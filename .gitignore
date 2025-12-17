@@ -1,4 +1,5 @@
 /fammy-backups/
 /project.bak
-/#auto_saved_files#
 ~*.lck
+/#auto_saved_files#
+_autosave-fammy.kicad_sch

@@ -16789,6 +16789,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 96.52) (xy 144.78 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15f3e548-c5da-4aa3-8d40-74cca5e1578d")
+	)
+	(wire
+		(pts
 			(xy 58.42 130.81) (xy 91.44 130.81)
 		)
 		(stroke
@@ -17136,6 +17146,16 @@
 			(type default)
 		)
 		(uuid "1fb280f8-a96b-46c2-be11-92f193323215")
+	)
+	(wire
+		(pts
+			(xy 166.37 189.23) (xy 152.4 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2007bc8a-3805-4b02-b29f-a210cbf7c2ab")
 	)
 	(wire
 		(pts
@@ -18679,7 +18699,7 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 69.85) (xy 246.38 69.85)
+			(xy 104.14 93.98) (xy 115.57 93.98)
 		)
 		(stroke
 			(width 0)
@@ -22009,7 +22029,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 74.93) (xy 246.38 74.93)
+			(xy 107.95 99.06) (xy 115.57 99.06)
 		)
 		(stroke
 			(width 0)
@@ -24396,6 +24416,16 @@
 		)
 		(uuid "1af6f7a7-acc6-476f-afc3-7d70db242211")
 	)
+	(label "DISK_PPU_~{WR}"
+		(at 144.78 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1c858d4c-e52c-4dcc-971e-62c211be0140")
+	)
 	(label "CPU.A5"
 		(at 201.93 212.09 0)
 		(effects
@@ -24427,7 +24457,7 @@
 		(uuid "1e2bcfb0-6404-4ac7-beaf-859e20dcda96")
 	)
 	(label "FC_PPU_~{WR}"
-		(at 234.95 69.85 0)
+		(at 104.14 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24506,8 +24536,18 @@
 		)
 		(uuid "27ae9d6c-0678-45cd-b2f8-5d8572112c3d")
 	)
+	(label "DISK_PPU_~{WR}"
+		(at 152.4 189.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "27d3e779-b5e5-424a-8fd7-1732e67077ea")
+	)
 	(label "REG_Q2"
-		(at 238.76 74.93 0)
+		(at 107.95 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -31520,7 +31560,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS32")
-		(at 254 72.39 0)
+		(at 123.19 96.52 0)
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -31529,7 +31569,7 @@
 		(fields_autoplaced yes)
 		(uuid "64bbcdc7-2729-46a8-8568-878c47ef83bf")
 		(property "Reference" "IC2"
-			(at 254 63.5 0)
+			(at 123.19 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31537,7 +31577,7 @@
 			)
 		)
 		(property "Value" "74HC32AP"
-			(at 254 66.04 0)
+			(at 123.19 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31545,7 +31585,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 254 72.39 0)
+			(at 123.19 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31554,7 +31594,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
-			(at 254 72.39 0)
+			(at 123.19 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31563,7 +31603,7 @@
 			)
 		)
 		(property "Description" "Quad 2-input OR"
-			(at 254 72.39 0)
+			(at 123.19 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)

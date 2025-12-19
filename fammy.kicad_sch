@@ -5,7 +5,7 @@
 	(uuid "938e6705-ee20-4e49-a429-f6bb1def4c15")
 	(paper "A3")
 	(title_block
-		(title "Souseki Fammy")
+		(title "Souseiki Fammy")
 	)
 	(lib_symbols
 		(symbol "74xx:74AHC04"

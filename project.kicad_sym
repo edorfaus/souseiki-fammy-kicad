@@ -868,7 +868,7 @@
 					)
 				)
 			)
-			(pin power_out line
+			(pin passive line
 				(at -16.51 -2.54 0)
 				(length 3.81)
 				(name "GND"
@@ -885,6 +885,7 @@
 						)
 					)
 				)
+				(alternate "GND" power_out line)
 			)
 			(pin output line
 				(at -16.51 -5.08 0)
@@ -1174,10 +1175,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin passive line
 				(at 16.51 35.56 180)
 				(length 3.81)
-				(name "Presence"
+				(name "Presence/+5V"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1191,7 +1192,6 @@
 						)
 					)
 				)
-				(alternate "+5V" power_out line)
 			)
 			(pin output line
 				(at 16.51 33.02 180)
@@ -2997,10 +2997,10 @@
 					)
 				)
 			)
-			(pin output line
+			(pin passive line
 				(at 16.51 35.56 180)
 				(length 3.81)
-				(name "Presence"
+				(name "Presence/+5V"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3015,6 +3015,7 @@
 					)
 				)
 				(alternate "+5V" power_in line)
+				(alternate "Presence" output line)
 			)
 			(pin input line
 				(at 16.51 33.02 180)

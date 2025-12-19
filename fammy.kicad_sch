@@ -10416,7 +10416,7 @@
 						)
 					)
 				)
-				(pin power_out line
+				(pin passive line
 					(at -16.51 -2.54 0)
 					(length 3.81)
 					(name "GND"
@@ -10433,6 +10433,7 @@
 							)
 						)
 					)
+					(alternate "GND" power_out line)
 				)
 				(pin output line
 					(at -16.51 -5.08 0)
@@ -10722,10 +10723,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin passive line
 					(at 16.51 35.56 180)
 					(length 3.81)
-					(name "Presence"
+					(name "Presence/+5V"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -10739,7 +10740,6 @@
 							)
 						)
 					)
-					(alternate "+5V" power_out line)
 				)
 				(pin output line
 					(at 16.51 33.02 180)
@@ -12545,10 +12545,10 @@
 						)
 					)
 				)
-				(pin output line
+				(pin passive line
 					(at 16.51 35.56 180)
 					(length 3.81)
-					(name "Presence"
+					(name "Presence/+5V"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -12563,6 +12563,7 @@
 						)
 					)
 					(alternate "+5V" power_in line)
+					(alternate "Presence" output line)
 				)
 				(pin input line
 					(at 16.51 33.02 180)
@@ -31302,7 +31303,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "41342a3b-3bc6-4c1b-9af5-b9e066454d8f")
-		(property "Reference" "RESET"
+		(property "Reference" "SW2"
 			(at 99.06 36.83 0)
 			(effects
 				(font
@@ -31310,7 +31311,7 @@
 				)
 			)
 		)
-		(property "Value" "SW_Push_SPDT"
+		(property "Value" "RESET"
 			(at 99.06 39.37 0)
 			(effects
 				(font
@@ -31357,7 +31358,7 @@
 		(instances
 			(project ""
 				(path "/938e6705-ee20-4e49-a429-f6bb1def4c15"
-					(reference "RESET")
+					(reference "SW2")
 					(unit 1)
 				)
 			)
@@ -35237,7 +35238,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a58d26c5-d2a0-4752-932f-7c3fa6cb7788")
-		(property "Reference" "BOOT"
+		(property "Reference" "SW1"
 			(at 184.15 69.85 0)
 			(effects
 				(font
@@ -35245,7 +35246,7 @@
 				)
 			)
 		)
-		(property "Value" "SW_SPDT"
+		(property "Value" "BOOT"
 			(at 184.15 72.39 0)
 			(effects
 				(font
@@ -35292,7 +35293,7 @@
 		(instances
 			(project ""
 				(path "/938e6705-ee20-4e49-a429-f6bb1def4c15"
-					(reference "BOOT")
+					(reference "SW1")
 					(unit 1)
 				)
 			)

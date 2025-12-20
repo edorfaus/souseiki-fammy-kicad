@@ -1,0 +1,109 @@
+This file is intended to contain my notes about how each signal came to
+be what it is, as it moved through the various gates and other logic,
+in a little more depth than is easily included on the schematic itself.
+
+Not every unit on the schematic is tricky enough alone to be worth a
+separate section, this sometimes combines them where that makes sense.
+Basically, only the named nets in the schematic are considered, and
+sometimes no section is needed, when the schematic is obvious enough.
+E.g. simple inverters like the one turning FC_CPU_A14 into CPU_~{A14}.
+
+The sections are generally named by the logic unit(s) in it, to make it
+easier to find them and be sure you have the right one.
+
+----
+
+First, some basic, general information and rules/conventions.
+
+The basic boolean operators used here are (in order of precedence):
+	() - parenthesis for grouping (overriding precedence)
+	/ or ~{overline} - unary negation
+	& - boolean AND
+	+ - boolean OR
+
+Additionally, I sometimes use the ternary operator (A ? B : C) which
+means (if A then B otherwise C). In particular, it is used for the DIP
+switches, where "DIPn" is short for "DIP switch DIPn is on".
+For clarity, it will always be used in a parenthesis of its own.
+
+Boolean logic/algebra, including DeMorgan's theorems, is free game.
+	DeMorgan's first: ~{A & B} = ~{A} + ~{B}
+	DeMorgan's second: ~{A + B} = ~{A} & ~{B}
+	These also apply for more elements, e.g. ~{A & B & C} = /A + /B + /C
+
+The word "Addr" implies M2 is high, while "Write" implies both that M2
+is high, and that CPU_R/~{W} is low.
+
+For brevity and clarity, "En" represents whichever pin on the expansion
+connector is linked to "DIPn":
+	E1 = pin 38, E2 = pin 39, E3 = pin 20, E4 = pin 19.
+Each pin has a pull-up, so if the pin is disconnected and the switch is
+off, then the signal is high.
+
+--
+
+For any 74x139 block (ignoring the negation circle on the E input):
+	O0 = ~{/E & /A1 & /A0} = E + A1 + A0
+	O1 = ~{/E & /A1 & A0} = E + A1 + /A0
+	O2 = ~{/E & A1 & /A0} = E + /A1 + A0
+	O3 = ~{/E & A1 & A0} = E + /A1 + /A0
+
+--
+
+The /ROMSEL signal coming from the console is constructed by a NAND gate
+on the A15 and M2 signals, thus:
+/ROMSEL = ~{A15 & M2} = /A15 + /M2
+
+----
+
+IC9A:
+
+A0 = M2
+A1 = /ROMSEL = /A15 + /M2
+E = (DIP1 ? ~{A14} : E1)
+O3 = ~{/E & A1 & A0} = E + /A1 + /A0
+
+For brevity, do some parts individually:
+
+/E = /(DIP1 ? ~{A14} : E1) = (DIP1 ? A14 : ~{E1})
+A1 & A0 = (/A15 + /M2) & M2 = /A15 & M2 + /M2 & M2 = /A15 & M2
+/E & (A1 & A0) = (DIP1 ? A14 : ~{E1}) & (/A15 & M2)
+	= ~{A15} & (DIP1 ? A14 : ~{E1}) & M2
+
+O3 = ~{/E & A1 & A0} = ~{/A15 & (DIP1?A14:/E1) & M2}
+
+Apparently, /E1 replaces A14 when DIP1 is off, so for clarity and
+brevity, we define:
+	D1A14 = (DIP1 ? A14 : /E1)
+and then use D1A14 as if it was A14 to write addresses.
+(Not just for IC9A, but in general from here on.)
+
+Thus: IC9A.O3 = ~{/A15 & D1A14 & M2}
+which means IC9A.O3 is (active-)low when the valid address is 4xxx-7xxx.
+
+----
+
+IC9B, IC7A:
+
+A0 = A12, A1 = A13, E = 0 (GND)
+
+O0 = ~{/E & /A1 & /A0} = ~{/0 & /A13 & /A12} = ~{/A13 & /A12}
+	= A13 + A12
+After IC7A (inverter), it becomes ~{A13} & ~{A12} = ~{A13 + A12}
+
+O1 = ~{/E & /A1 & A0} = ~{/A13 & A12} = A13 + /A12
+O2 is unused
+O3 = ~{/E & A1 & A0} = ~{A13 & A12} = /A13 + /A12
+
+----
+
+IC10A:
+
+A = ~{A13} & ~{A12} = ~{A13 + A12}
+B = ~{/A15 & D1A14 & M2}
+Y = ~{A + B} = ~{A} & ~{B}
+	= (A13 + A12) & (/A15 & D1A14 & M2)
+	= ~{A15} & D1A14 & (A13 + A12) & M2
+
+0100=4 no, 0101=5 yes, 0110=6 yes, 0111=7 yes
+Addr 5xxx-7xxx

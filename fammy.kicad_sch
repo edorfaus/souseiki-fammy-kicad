@@ -17192,6 +17192,16 @@
 	)
 	(wire
 		(pts
+			(xy 127 97.79) (xy 129.54 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f047288-c812-4f95-a6a1-017553a07345")
+	)
+	(wire
+		(pts
 			(xy 219.71 212.09) (xy 234.95 212.09)
 		)
 		(stroke
@@ -18432,7 +18442,7 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 97.79) (xy 166.37 97.79)
+			(xy 162.56 97.79) (xy 177.8 97.79)
 		)
 		(stroke
 			(width 0)
@@ -18889,6 +18899,16 @@
 			(type default)
 		)
 		(uuid "53e5bd29-9930-4d36-831e-96e9acfc6343")
+	)
+	(wire
+		(pts
+			(xy 127 95.25) (xy 127 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54333099-2c93-41e8-8427-638d028fe716")
 	)
 	(wire
 		(pts
@@ -19482,7 +19502,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 95.25) (xy 135.89 95.25)
+			(xy 134.62 95.25) (xy 147.32 95.25)
 		)
 		(stroke
 			(width 0)
@@ -19802,7 +19822,7 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 97.79) (xy 100.33 97.79)
+			(xy 97.79 95.25) (xy 109.22 95.25)
 		)
 		(stroke
 			(width 0)
@@ -22062,7 +22082,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 102.87) (xy 101.6 102.87)
+			(xy 129.54 102.87) (xy 101.6 102.87)
 		)
 		(stroke
 			(width 0)
@@ -22642,7 +22662,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 97.79) (xy 115.57 97.79)
+			(xy 127 95.25) (xy 124.46 95.25)
 		)
 		(stroke
 			(width 0)
@@ -23252,7 +23272,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 100.33) (xy 133.35 100.33)
+			(xy 147.32 100.33) (xy 144.78 100.33)
 		)
 		(stroke
 			(width 0)
@@ -25073,7 +25093,7 @@
 		(uuid "189faae7-9dc0-458f-af13-3ef02329cb21")
 	)
 	(label "FC_CPU_R/~{W}"
-		(at 123.19 95.25 0)
+		(at 134.62 95.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -25671,6 +25691,16 @@
 			(justify left bottom)
 		)
 		(uuid "4bbd8e90-e359-4fc1-a017-c64b726b7f60")
+	)
+	(label "Access 5xxx-7xxx & DIP1"
+		(at 102.87 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4d4ecf7a-2462-4b65-b9a2-76a09df1d503")
 	)
 	(label "CPU.A8"
 		(at 279.4 50.8 0)
@@ -27193,7 +27223,7 @@
 		(uuid "bde3fc7e-143c-46d6-a9d7-7b7cd745b958")
 	)
 	(label "DISK_CPU_R{slash}~{W}"
-		(at 166.37 97.79 180)
+		(at 177.8 97.79 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27913,7 +27943,7 @@
 		(uuid "f52373d1-2556-4e88-a5ec-05ca486e9209")
 	)
 	(label "REG_Q2_D4"
-		(at 88.9 97.79 0)
+		(at 97.79 95.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -32757,7 +32787,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74AHC04")
-		(at 107.95 97.79 0)
+		(at 116.84 95.25 0)
 		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -32766,7 +32796,7 @@
 		(fields_autoplaced yes)
 		(uuid "68cb4935-0eaf-4e43-8e4f-7fc733d8af5f")
 		(property "Reference" "IC12"
-			(at 107.95 105.41 0)
+			(at 116.84 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32774,7 +32804,7 @@
 			)
 		)
 		(property "Value" "74HC04AP"
-			(at 107.95 107.95 0)
+			(at 116.84 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32782,7 +32812,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 107.95 97.79 0)
+			(at 116.84 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32791,7 +32821,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AHC_AHCT04.pdf"
-			(at 107.95 97.79 0)
+			(at 116.84 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32800,7 +32830,7 @@
 			)
 		)
 		(property "Description" "Hex Inverter"
-			(at 107.95 97.79 0)
+			(at 116.84 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -36786,7 +36816,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74HC02")
-		(at 125.73 100.33 0)
+		(at 137.16 100.33 0)
 		(unit 4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -36795,7 +36825,7 @@
 		(fields_autoplaced yes)
 		(uuid "d2a83ddf-7e79-4322-a75a-ebba6a7b15d1")
 		(property "Reference" "IC10"
-			(at 125.73 106.68 0)
+			(at 137.16 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -36803,7 +36833,7 @@
 			)
 		)
 		(property "Value" "74HC02P"
-			(at 125.73 109.22 0)
+			(at 137.16 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -36811,7 +36841,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 125.73 100.33 0)
+			(at 137.16 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -36820,7 +36850,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74hc02"
-			(at 125.73 100.33 0)
+			(at 137.16 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -36829,7 +36859,7 @@
 			)
 		)
 		(property "Description" "quad 2-input NOR gate"
-			(at 125.73 100.33 0)
+			(at 137.16 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38438,7 +38468,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS32")
-		(at 143.51 97.79 0)
+		(at 154.94 97.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -38447,7 +38477,7 @@
 		(fields_autoplaced yes)
 		(uuid "e9f07213-93e3-4be0-8c3f-b0832b0f868c")
 		(property "Reference" "IC2"
-			(at 143.51 88.9 0)
+			(at 154.94 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38455,7 +38485,7 @@
 			)
 		)
 		(property "Value" "74HC32AP"
-			(at 143.51 91.44 0)
+			(at 154.94 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38463,7 +38493,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 143.51 97.79 0)
+			(at 154.94 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38472,7 +38502,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
-			(at 143.51 97.79 0)
+			(at 154.94 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38481,7 +38511,7 @@
 			)
 		)
 		(property "Description" "Quad 2-input OR"
-			(at 143.51 97.79 0)
+			(at 154.94 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)

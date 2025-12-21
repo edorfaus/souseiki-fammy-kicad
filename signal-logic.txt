@@ -121,3 +121,79 @@ Y = ~{A + B + C} = /A & /B & /C
 
 0101 = 5
 Addr 5xxx & (DIP2 + /E2)
+
+----
+
+DSW1 for DIP3,DIP4:
+
+(DIP3 ? ~{/A13 & /A12 & A11} : E3)
+= ~{/A13 & /A12 & A11} & DIP3 + /DIP3 & E3
+
+(DIP4 ? ~{/A13 & /A12 & A11} : E4)
+
+----
+
+IC5B, IC14A, IC12E:
+
+IC12E: A10 -> ~{A10}
+
+IC14A:
+A = (DIP3 ? ~{/A13&/A12&A11} : E3)
+B = A9
+C = ~{A10}
+Y = ~{A + B + C} = ~{A} & ~{B} & ~{C}
+	= ((DIP3 ? /A13&/A12&A11 : ~{E3})) & (~{A9}) & (A10)
+	= (DIP3 ? /A13&/A12&A11 : ~{E3}) & A10 & ~{A9}
+
+IC5B:
+A0: FC_CPU_R/~{W}
+A1: (DIP3 ? /A13&/A12&A11 : ~{E3}) & A10 & ~{A9}
+E: ~{/A15 & D1A14 & M2}
+O2 = ~{/E & A1 & /A0} = E + /A1 + A0
+
+/E & A1 & /A0 = (/A15 & D1A14 & M2) & ((DIP3 ? /A13&/A12&A11 : ~{E3}) & A10 & ~{A9}) & /FC_CPU_R/~{W}
+= /A15 & D1A14 & M2 & (DIP3 ? /A13&/A12&A11 : ~{E3}) & A10 & ~{A9} & /FC_CPU_R/~{W}
+= /A15 & D1A14 & (DIP3 ? /A13&/A12&A11 : ~{E3}) & A10 & ~{A9} & M2 & /FC_CPU_R/~{W}
+
+M2 & /FC_CPU_R/~{W} = "Write"
+address: /A15 & D1A14 & (DIP3 ? /A13&/A12&A11 : ~{E3}) & A10 & ~{A9}
+
+Seeing as ~{/A13&/A12&A11} is available on the expansion connector, it
+seems most likely that E3 is intended to just filter that signal, rather
+than also activating it at other times - but this is not guaranteed.
+
+With DIP3 on:
+	0100 110x -> 4C-4D -> Write 4Cxx-4Dxx
+Otherwise:
+	01ee e10x -> 44-45, 4C-4D, same for 5x,6x,7x -> Write any of those,
+		or even a subrange, depending on what E3 is connected to.
+
+So: Write (DIP3 ? 4Cxx-4Dxx : ~{A15} & D1A14 & ~{E3} & A10 & ~{A9})
+
+But, the above is for ~{O2} since we didn't invert it yet.
+
+Thus:
+O2 = ~{Write (DIP3 ? 4Cxx-4Dxx : /A15&D1A14&/E3&A10&/A9)}
+
+----
+
+IC14B:
+
+A = ~{/A15 & D1A14 & M2}
+B = (DIP4 ? ~{/A13&/A12&A11} : E4)
+C = A10
+Y = ~{A + B + C} = ~{A} & ~{B} & ~{C}
+	= (/A15 & D1A14 & M2) & ((DIP4 ? /A13&/A12&A11 : ~{E4})) & (~{A10})
+	= /A15 & D1A14 & (DIP4 ? /A13&/A12&A11 : ~{E4}) & ~{A10} & M2
+
+Seeing as ~{/A13&/A12&A11} is available on the expansion connector, it
+seems most likely that E4 is intended to just filter that signal, rather
+than also activating it at other times - but this is not guaranteed.
+
+So, if DIP4:
+	0100 10xx -> 48-4B -> Addr 48xx-4Bxx
+Otherwise:
+	01ee e0xx -> 40xx-43xx, 48xx-4Bxx, or replace 4 with 5, 6 or 7,
+		and it can be a subrange.
+
+Thus: (DIP4 ? Addr 48xx-4Bxx : ~{A15}&D1A14&~{E4}&~{A10}&M2)

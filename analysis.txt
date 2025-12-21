@@ -1,0 +1,120 @@
+This file contains my higher-level analysis of the circuit: what I have
+already figured out about how it works, what switches and the register
+bits do, etc., along with enough low-level details to explain how.
+
+This is a work in progress, so do not take anything here as the absolute
+truth - it is true to the best of my knowledge, but I might be wrong.
+
+It may be useful to refer to the schematic and the signal-logic.txt file
+for some of the details herein, as those are used as a basis.
+
+A general note: unless otherwise mentioned, this text assumes that the
+DIP switches are all on, and that there is nothing connected to the
+expansion port on the back of the Fammy. Similarly, unless mentioned, it
+assumes that the register is clear (all bits 0), like on power up.
+
+----
+
+The RESET switch:
+
+All it does is clear the register, as well as send the signal to the
+expansion port (pin 17).
+
+The way it is wired also allows the expansion port to trigger the reset.
+
+----
+
+The DIP switches:
+
+The normal (default) state for all of the DIP switches is on.
+
+The general impression I get from them, is that they are intended to let
+an expansion device take over certain parts of the address ranges used
+by the Fammy, and to control when certain parts of the Fammy are active.
+
+There are 4 pins on the expansion port, that are each linked to one of
+the DIP switches. For clarity and brevity, I have named those E1, E2, E3
+and E4, with the number corresponding to the relevant DIP switch.
+In reality, E1 is pin 38, E2 is pin 39, E3 is pin 20, and E4 is pin 19.
+
+DIP1:
+	When on, E1 (expansion port pin 38) is an output, of /A14.
+	When off, E1 is an input, which replaces /A14 for much of the
+		address decoding. In this case, E1 is an active-low signal.
+	The name D1A14 is used for the signal generated from A14 or /E1.
+	In particular, all of the other DIP switches are affected by this.
+	See also: IC9A, and everything downstream from it.
+
+DIP2:
+	When on, E2 (expansion pin 39) is wired to GND, and access to the
+		Fammy's SRAM in the $5xxx range is enabled (when DIP1 is on).
+	When off, that pin is an active-low input for accessing SRAM in that
+		same address range. (The pin is pulled high when disconnected.)
+	See also: IC14C, IC6A.
+
+DIP3:
+	When on, E3 (pin 20) is an output, of ~{/A13 & /A12 & A11}, the
+		same as is present on expansion port pin 40.
+	When off, E3 is an active-low input; probably intended to be
+		connected to pin 40 via some gating for enabling/disabling it.
+
+	The signal on E3 (whether it is an output or an input) goes into the
+	address decoding for writing to the register (see IC14A, IC5B).
+	If the switch is on, or E3 matches pin 40, then the register can be
+	written to by writing anywhere in the $4C00 - $4DFF range.
+	Otherwise, the reg. is written for /A15 & D1A14 & /E3 & A10 & /A9.
+
+	Since E3 is pulled high when disconnected, just turning the switch
+	on without connecting anything means the register cannot be written.
+
+DIP4:
+	This switch, and the corresponding expansion pin, only affect what
+	is present on one of the other expansion pins (pin 35).
+
+	When on, E4 (pin 19) is an output, of ~{/A13 & /A12 & A11}, the
+		same as is present on expansion port pin 40.
+	When off, E4 is an input; probably intended to be connected to pin
+		40 via some gating for enabling/disabling it.
+
+	The signal on E4 (whether it is an output or an input) goes into a
+	3-input NOR gate (IC14B), which if given the signal mentioned above
+	(from pin 40) generates the signal Addr 48xx-4Bxx.
+	That signal is output on pin 35, and not connected to anything else.
+
+----
+
+The register:
+
+The register is write-only, it cannot be read back.
+
+Normally, the register is mirrored across the range $4C00 - $4DFF.
+
+However, if DIP1 or DIP3 are off, this depends on what is connected to
+the expansion port, if anything. While E1 or E3 are high (which they are
+if nothing is connected), register writes are disabled.
+
+Known functions for each bit of the register:
+
+Bit 0: when set, the meaning of the DISK/ROM switch is turned around
+	(quite literally; it swaps which side of it has a logic high).
+	See also: IC11C, SW1
+
+Bit 1: when set, the Fammy swaps which slot controls CIRAM A10/CE, and
+	which slot receives PPU A13 from the Famicom. (The other slot sees
+	it as always high.)
+	See also: IC13, IC11B, IC1B
+
+Bit 2: TODO
+Bit 3: TODO
+Bit 4: TODO
+
+Bit 5: swaps whether or not the DISK I/F connector gets the M2 clock.
+	(That is also controlled by the DISK/ROM signal, this inverts it.)
+	See also: IC11A, IC7F, IC10B
+
+Bit 6: swaps whether or not the ROM I/F connector gets the M2 clock.
+	(That is also controlled by the DISK/ROM signal, this inverts it.)
+	See also: IC11D, IC3D
+
+Bit 7: when set, the front LED is turned on.
+	This signal is also routed to the expansion port (pin 36).

@@ -11,6 +11,25 @@ difficult to see (e.g. hidden behind chips).
 [KiCad]: https://www.kicad.org/
 [Zorchenhimer]: https://www.twitch.tv/zorchenhimer
 
+## File overview
+
+The main part of this repository is, of course, the KiCad schematic
+itself. It is part of the KiCad project, which also contains some other
+files, some of which are used, others not.
+
+Second, there's a [PDF file](fammy.pdf) which contains a plot of the
+schematic, to allow easier access without having to install/start KiCad.
+
+Additional files:
+
+- [analysis.txt](analysis.txt) holds my higher-level analysis of the
+  circuit. Things like, what the DIP switches do, or the register bits.
+
+- [signal-logic.txt](signal-logic.txt) holds more details on individual
+  signals in the schematic, including the algebra etc. to figure out
+  what they are.  
+  It also holds some of the conventions used when talking about signals.
+
 ## The device
 
 While it can also be used for some other things, the primary use case of

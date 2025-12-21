@@ -106,7 +106,14 @@ Bit 1: when set, the Fammy swaps which slot controls CIRAM A10/CE, and
 
 Bit 2: TODO
 Bit 3: TODO
-Bit 4: TODO
+
+Bit 4: fake ROM mode: when set, the Fammy pretends that most of the FDS'
+	RAM is actually ROM, by disabling the DISK I/F connector's PPU_~{WR}
+	signal and, unless the address is within the $5xxx-$7xxx range, its
+	CPU_R/~{W} signal. The latter is also used by the Fammy's SRAM.
+	Note that "disabling" those means writes are treated as reads, which
+	likely means that bus conflicts become an issue.
+	See also: IC2A, IC2B, IC10D, IC12C, IC10A
 
 Bit 5: swaps whether or not the DISK I/F connector gets the M2 clock.
 	(That is also controlled by the DISK/ROM signal, this inverts it.)

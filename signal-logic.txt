@@ -197,3 +197,40 @@ Otherwise:
 		and it can be a subrange.
 
 Thus: (DIP4 ? Addr 48xx-4Bxx : ~{A15}&D1A14&~{E4}&~{A10}&M2)
+
+----
+
+IC10D, IC12C, IC2A:
+
+IC12C: REG_Q2_D4 -> /REG_Q2_D4
+IC10D:
+A = /REG_Q2_D4
+B = ~{A15}&D1A14&(A13+A12)&M2
+(aka Addr 5xxx-7xxx)
+Y = ~{A + B} = ~{A} & ~{B}
+	= (REG_Q2_D4) & ~{/A15&D1A14&(A13+A12)&M2}
+aka REG_Q2_D4 & ~{Addr 5xxx-7xxx}
+
+IC2A:
+A = FC_CPU_R/~{W}
+B = REG_Q2_D4 & ~{Addr 5xxx-7xxx}
+Y = A + B = FC_CPU_R/~{W} + REG_Q2_D4 & ~{Addr 5xxx-7xxx}
+
+The Y here goes out as DISK_CPU_R/~{W}, which goes to both the DISK I/F
+connector, and to the SRAM chip in the Fammy.
+
+When REG_Q2_D4 = 0, the address does not matter, the signal follows the
+one from the Famicom.
+When REG_Q2_D4 = 1, and the address is within the $5xxx-$7xxx range,
+then the signal still follows the one from the Famicom.
+However, when REG_Q2_D4 = 1 and the address is outside of that range,
+then the signal is forced high, meaning any writes will be ignored
+(treated as reads).
+
+In other words, setting REG_Q2_D4 makes the Fammy ignore writes to the
+FDS and its own RAM, unless they are in the $5xxx - $7xxx range.
+
+--
+
+IC2B:
+When REG_Q2_D4 is high, the PPU_~{WR} signal is forced high (read only).
